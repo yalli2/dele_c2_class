@@ -70,6 +70,13 @@
   .speeds button.on{border-color:var(--accent);color:var(--accent);background:#FFF3EB}
   .tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);cursor:pointer;user-select:none}
   .tog input{accent-color:var(--accent);width:16px;height:16px}
+  .gosite{display:flex;align-items:center;gap:12px;margin-top:14px;padding:13px 16px;border-radius:12px;text-decoration:none;color:#fff;background:linear-gradient(100deg,#2F6FED,#8A4FD8);box-shadow:0 6px 18px rgba(47,111,237,.25);transition:transform .15s,box-shadow .15s}
+  .gosite:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(47,111,237,.32)}
+  .gosite .gi{font-size:24px;flex:none}
+  .gosite .gt{flex:1;min-width:0}
+  .gosite b{display:block;font-size:16px}
+  .gosite small{display:block;font-size:13px;opacity:.9}
+  .gosite .ga{flex:none;font-size:20px;font-weight:800}
   .lp{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub)}
   .lp .bar{flex:1;height:6px;background:#EDF0F5;border-radius:99px;overflow:hidden}
   .lp .bar span{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
@@ -162,6 +169,7 @@
       <div class="meta"><span class="chip" id="chip">1강</span><span id="dur"></span><span id="stat"></span></div>
       <h1 id="title">DELE C2 완성</h1>
       <p class="es" id="es"></p>
+      <a class="gosite" id="goSite" href="#" target="_blank" rel="noopener"><span class="gi">📘</span><span class="gt"><b>이 강의 학습 사이트 바로가기</b><small id="goSub"></small></span><span class="ga">↗</span></a>
       <div class="lp"><span>이 강의 진도</span><div class="bar"><span id="lpBar"></span></div><b id="lpPct">0%</b></div>
       <div class="ctrl">
         <button class="btn" id="prev">◀ 이전 강의</button>
@@ -301,6 +309,8 @@ function go(n, play) {
   $('#dur').textContent = '· ' + fmt(x.d);
   $('#title').textContent = x.t; $('#es').textContent = x.es;
   $('#prev').disabled = n === 1;
+  $('#goSite').href = 'https://yalli2.github.io/dainedu_dele_c2/u' + String(n).padStart(2, '0') + '.html';
+  $('#goSub').textContent = n + '강 본문 · 연습 문제 · 시험 대비 문제';
   $('#next').disabled = n === 20;
   $('#next').textContent = n === 20 ? '마지막 강의' : '다음 강의 ▶';
   updLecture();
